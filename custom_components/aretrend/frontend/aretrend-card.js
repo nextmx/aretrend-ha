@@ -3,8 +3,8 @@
  *
  * Zeigt die Einstufung von aretrend.de (Deutschland, RKI-Daten) oder aretrend.ch (Schweiz, BAG-Daten) in einer Card:
  * Viruslast im Abwasser, akute Atemwegserkrankungen (DE) oder Sentinella (CH) und die COVID-19-Schätzung nach der
- * Methode von Dominik Steiger. Die Daten liefern die Sensoren aus packages/aretrend_de.yaml und aretrend_ch.yaml. Die
- * Card selbst ruft nichts ab.
+ * Methode von Dominik Steiger. Die Daten liefern die Sensoren der Integration AREtrend, die die Card auch selbst im
+ * Frontend anmeldet. Die Card ruft nichts ab.
  *
  * Ohne Framework und ohne Abhängigkeiten, damit sie in jeder Home-Assistant-Version gleich läuft.
  *
@@ -21,7 +21,7 @@
  *   praefix: sensor.aretrend_de_  # nur nötig, wenn die Sensoren umbenannt wurden
  */
 
-const VERSION = '0.9.0';
+const VERSION = '0.10.0';
 
 /*
  * Einstellungen je Land. Die Schwellen des Datenalters stehen in beiden Projekten in Web::ALT_WARN und Web::ALT_STARK
@@ -323,7 +323,7 @@ class AretrendCard extends HTMLElement {
 
   _fehlt(id, st) {
     const name = st?.attributes?.friendly_name ?? id;
-    const text = st ? 'nicht verfügbar' : 'Sensor nicht gefunden. Ist das Paket eingebunden?';
+    const text = st ? 'nicht verfügbar' : 'Sensor nicht gefunden. Ist die Integration für dieses Land eingerichtet? Ist aretrend gestört, erscheinen die Sensoren nach dem nächsten Versuch.';
     return `<div class="zeile leer" data-entity="${esc(id)}" role="button" tabindex="0"><div class="text">`
       + `<div class="label">${esc(name)}</div><div class="klein">${esc(text)}</div></div></div>`;
   }

@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up AREtrend",
+        "description": "Which country should this entry show? Add the integration twice for Germany and Switzerland.",
+        "data": { "land": "Country" },
+        "data_description": { "land": "Germany: RKI data via aretrend.de. Switzerland: FOPH data via aretrend.ch." }
+      }
+    },
+    "abort": { "already_configured": "This country is already set up." }
+  },
+  "selector": {
+    "land": { "options": { "de": "Germany (aretrend.de)", "ch": "Switzerland (aretrend.ch)" } }
+  }
+}

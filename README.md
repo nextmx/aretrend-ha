@@ -1,6 +1,6 @@
 # AREtrend für Home Assistant
 
-Card und Sensoren für Home Assistant mit den Einstufungen von [aretrend.de](https://aretrend.de) (Deutschland, RKI-Daten) und [aretrend.ch](https://aretrend.ch) (Schweiz, BAG-Daten):
+Integration und Card für Home Assistant mit den Einstufungen von [aretrend.de](https://aretrend.de) (Deutschland, RKI-Daten) und [aretrend.ch](https://aretrend.ch) (Schweiz, BAG-Daten):
 
 - Viruslast im Abwasser: SARS-CoV-2, Influenza und RSV mit Stufe, Trend, Skala und Datenalter
 - Deutschland: akute Atemwegserkrankungen (GrippeWeb)
@@ -8,57 +8,27 @@ Card und Sensoren für Home Assistant mit den Einstufungen von [aretrend.de](htt
 - COVID-19-Schätzung nach der Methode von Dominik Steiger
 - je Wert ein kleiner Verlauf der letzten 26 Wochen
 
-| Deutschland (hell) | Schweiz (dunkel) |
-| --- | --- |
-| ![Card Deutschland](docs/vorschau-de.png) | ![Card Schweiz](docs/vorschau-ch.png) |
+![AREtrend Deutschland und Schweiz im Dashboard](docs/vorschau.png)
 
-Die Bilder zeigen Beispieldaten aus dem Testserver, keine echten Werte.
+Das Bild zeigt Beispieldaten aus dem Testserver, keine echten Werte.
 
 Die Einstufung ist eine eigene Berechnung von AREtrend und kein Angebot des RKI oder des BAG. Sie ersetzt keine medizinische Beratung.
 
-## Aufbau
-
-Zwei Teile, die zusammenarbeiten:
-
-| Datei | Inhalt |
-| --- | --- |
-| `packages/aretrend_de.yaml` | Paket für Deutschland: holt die Daten von aretrend.de und legt sechs Sensoren an |
-| `packages/aretrend_ch.yaml` | Paket für die Schweiz: holt die Daten von aretrend.ch und legt elf Sensoren an |
-| `dist/aretrend-card.js` | Card `custom:aretrend-card` für das Dashboard, liest nur die Sensoren |
-
-Home Assistant ruft die Daten selbst ab, nicht der Browser. Deshalb braucht es weder einen Schlüssel noch eine Freigabe auf den Servern von AREtrend. Die Sensoren stehen auch ohne die Card für Automationen und den Verlauf zur Verfügung.
-
-## Voraussetzungen
-
-- Home Assistant 2025.10 oder neuer (Option `default_entity_id` der Template-Entitäten). Getestet mit 2026.2.
-- Zugriff auf `configuration.yaml`, etwa über das Add-on "File editor" oder "Studio Code Server".
-
 ## Installation
 
-### 1. Paket einbinden
+Voraussetzung: Home Assistant 2025.10 oder neuer mit [HACS](https://hacs.xyz). Getestet mit 2026.2.
 
-1. Ordner `packages` im Konfigurationsordner von Home Assistant anlegen, falls es ihn noch nicht gibt.
-2. `aretrend_de.yaml` oder `aretrend_ch.yaml` (oder beide) dorthin kopieren.
-3. In `configuration.yaml` einmalig eintragen, falls noch nicht vorhanden:
+1. **Herunterladen:** In HACS das Menü oben rechts öffnen, "Benutzerdefinierte Repositories", `https://github.com/nextmx/aretrend-ha` mit dem Typ "Integration" hinzufügen. Danach "AREtrend" suchen, herunterladen und Home Assistant neu starten.
+2. **Land einrichten:** Einstellungen, Geräte & Dienste, "Integration hinzufügen", "AREtrend" suchen und das Land wählen. Für Deutschland und die Schweiz die Integration zweimal hinzufügen, je Land ein Eintrag.
+3. **Card ins Dashboard:** Im Dashboard "Karte hinzufügen", nach "AREtrend" suchen. Der Editor bietet alle Einstellungen an.
 
-   ```yaml
-   homeassistant:
-     packages: !include_dir_named packages
-   ```
+Eine Datei muss dafür niemand anfassen. Die Integration liefert die Card selbst aus und meldet sie im Frontend an, eine Ressource im Dashboard ist nicht nötig. Updates kommen über HACS für Integration und Card zusammen. Nach einem Update einmal neu starten und die Seite im Browser neu laden.
 
-4. Unter Einstellungen, System, Neu starten die Konfiguration prüfen und Home Assistant neu starten.
+Ohne HACS: Den Ordner `custom_components/aretrend` nach `<config>/custom_components/aretrend` kopieren und neu starten. Weiter mit Schritt 2.
 
-Nach dem Start stehen die Sensoren nach wenigen Sekunden bereit. Wer die Datei später ändert, braucht keinen Neustart: "Template-Entitäten neu laden" unter Entwicklerwerkzeuge, YAML lädt sie neu und ruft die Daten sofort ab.
+Wer Version 0.9.0 mit den YAML-Paketen ausprobiert hat: Die Pakete `aretrend_de.yaml` und `aretrend_ch.yaml` sowie die Ressource `/local/aretrend-card.js` vorher entfernen und neu starten. Sonst bekommen die Sensoren der Integration den Zusatz `_2`.
 
-### 2. Card installieren
-
-**Mit HACS:** HACS, Menü oben rechts, "Benutzerdefinierte Repositories", `https://github.com/nextmx/aretrend-ha` mit dem Typ "Dashboard" hinzufügen. Danach "AREtrend" suchen und herunterladen. HACS trägt die Ressource selbst ein.
-
-**Von Hand:** `dist/aretrend-card.js` nach `<config>/www/aretrend-card.js` kopieren. Unter Einstellungen, Dashboards, Menü oben rechts, Ressourcen eine neue Ressource anlegen: URL `/local/aretrend-card.js`, Typ "JavaScript-Modul". Nach einem Update der Datei den Browser-Cache leeren oder `?v=0.9.0` an die URL hängen.
-
-### 3. Card ins Dashboard
-
-Im Dashboard "Karte hinzufügen", nach "AREtrend" suchen. Der Editor bietet alle Einstellungen an. In YAML:
+## Card in YAML
 
 ```yaml
 type: custom:aretrend-card
@@ -70,8 +40,6 @@ type: custom:aretrend-card
 land: ch
 regionen: [schweiz, zuerich]
 ```
-
-## Einstellungen der Card
 
 | Schlüssel | Standard | Bedeutung |
 | --- | --- | --- |
@@ -90,7 +58,7 @@ Die Wörter der Stufen und ihre Farben kommen aus den Daten von aretrend.de und 
 
 ## Sensoren
 
-Der Zustand der Abwasser- und ARE-Sensoren ist die Stufe als Wort. Für Automationen eignet sich das Attribut `stufe` (0 = Grundniveau bis 4 = höchste Stufe). Die übrigen Sensoren tragen eine Zahl.
+Jedes Land erscheint als eigenes Gerät "AREtrend Deutschland" oder "AREtrend Schweiz" (6 und 10 Sensoren). Der Zustand der Abwasser- und ARE-Sensoren ist die Stufe als Wort. Für Automationen eignet sich das Attribut `stufe` (0 = Grundniveau bis 4 = höchste Stufe). Die übrigen Sensoren tragen eine Zahl.
 
 | Sensor | Zustand | Wichtige Attribute |
 | --- | --- | --- |
@@ -102,9 +70,9 @@ Der Zustand der Abwasser- und ARE-Sensoren ist die Stufe als Wort. Für Automati
 | `sensor.aretrend_de_covid_schaetzung` | geschätzte Infektionen je 100.000 Menschen und Woche | `niedrig`, `hoch`, `woche`, `trend`, `grundniveau`, `verlauf` |
 | `sensor.aretrend_ch_schaetzung_schweiz`, `_zuerich` | geschätzte Infektionen pro 100'000 Menschen und Woche | `von`, `bis`, `kw`, `trend`, `aenderung`, `verlauf` |
 
-`aenderung` ist die relative Änderung als Bruch (0.35 = +35 %). `verlauf` enthält die Werte der letzten 26 Wochen, `verlauf_daten` die zugehörigen Daten. Fehlt eine Woche, steht dort `null`. Die Zahl der Wochen steht als `wochen: 26` am Anfang der Aktionen im Paket.
+`aenderung` ist die relative Änderung als Bruch (0.35 = +35 %). `verlauf` enthält die Werte der letzten 26 Wochen, `verlauf_daten` die zugehörigen Daten. Fehlt eine Woche, steht dort `null`. Diese beiden Attribute und `stufen` speichert Home Assistant nicht in seiner Datenbank, sie stehen jederzeit frisch im Zustand.
 
-Schlägt ein Abruf fehl, werden die Sensoren "nicht verfügbar". Ein alter Stand erscheint also nie als aktuell.
+Schlägt ein Abruf fehl, werden die Sensoren "nicht verfügbar". Ein alter Stand erscheint also nie als aktuell. Ist aretrend beim Start nicht erreichbar, versucht Home Assistant die Einrichtung im Hintergrund erneut. Unter Geräte & Dienste, AREtrend, Menü eines Eintrags, gibt es "Diagnosedaten herunterladen" mit dem Stand des letzten Abrufs.
 
 ### Beispiel: Benachrichtigung bei hoher Viruslast
 
@@ -125,43 +93,58 @@ automation:
 
 ## Abruf und Last
 
-| Paket | Zeitpunkt | Anfragen je Abruf |
+| Land | Zeitpunkt | Anfragen je Abruf |
 | --- | --- | --- |
-| Deutschland | stündlich zur Minute 25, beim Start, nach "Template-Entitäten neu laden" | 5 (Übersicht, drei Viren, ARE) |
-| Schweiz | stündlich zur Minute 50, beim Start, nach "Template-Entitäten neu laden" | 10 (Übersicht, vier Viren, drei Sentinella-Reihen, zwei Regionen der Schätzung) |
+| Deutschland | stündlich zur Minute 25 und beim Einrichten oder Neuladen | 5 (Übersicht, drei Viren, ARE) |
+| Schweiz | stündlich zur Minute 50 und beim Einrichten oder Neuladen | 10 (Übersicht, vier Viren, drei Sentinella-Reihen, zwei Regionen der Schätzung) |
 
-Die Minuten liegen kurz nach den Imports der beiden Seiten (aretrend.de zwischen Minute 10 und 20, aretrend.ch zur Minute 42). Neue Daten erscheinen deshalb spätestens eine Stunde nach der Veröffentlichung durch RKI oder BAG in Home Assistant. Jede Anfrage trägt den User-Agent `AREtrend-HA/<Version>`.
+Die Minuten liegen kurz nach den Imports der beiden Seiten (aretrend.de zwischen Minute 10 und 20, aretrend.ch zur Minute 42). Neue Daten erscheinen deshalb spätestens eine Stunde nach der Veröffentlichung durch RKI oder BAG in Home Assistant. Die Anfragen eines Abrufs laufen gleichzeitig und tragen den User-Agent `AREtrend-HA/<Version>`.
+
+## Aufbau
+
+| Datei | Inhalt |
+| --- | --- |
+| `custom_components/aretrend/__init__.py` | Einrichtung je Land, stündlicher Abruf, Auslieferung der Card |
+| `custom_components/aretrend/config_flow.py` | Dialog "Integration hinzufügen" mit der Wahl des Landes |
+| `custom_components/aretrend/coordinator.py` | Abruf von `api.php` |
+| `custom_components/aretrend/sensor.py` | Sensoren und ihre Attribute |
+| `custom_components/aretrend/diagnostics.py` | Diagnosedaten |
+| `custom_components/aretrend/frontend/aretrend-card.js` | Card `custom:aretrend-card`, ohne Framework |
+| `custom_components/aretrend/const.py` | Adressen, Minuten, Version |
 
 ## Abhängigkeiten zu aretrend.de und aretrend.ch
 
-Die Pakete lesen die Felder von `api.php` der beiden Projekte. Ändern sich dort Namen oder Aufbau dieser Felder, müssen die Pakete mitgeändert werden:
+Die Integration liest die Felder von `api.php` der beiden Projekte. Ändern sich dort Namen oder Aufbau dieser Felder, muss sie mitgeändert werden:
 
 | aretrend.de / aretrend.ch | hier |
 | --- | --- |
-| `api.php?type=overview`: `stand`, `stufen`, `viren`, `are` (DE), `sentinella` (CH), `schaetzung` | Sensoren in beiden Paketen |
-| `api.php?type=virus`, `respiratory` (DE), `sentinella` (CH), `schaetzung` (CH): Spalten von `punkte` | Attribut `verlauf` |
-| `Web::ALT_WARN`, `Web::ALT_STARK` (DE 8 und 15 Tage, CH 15 und 22 Tage) | `LAENDER` in `dist/aretrend-card.js` |
-| `Trend::TREND_DAYS`, `Trend::TREND_STABLE_PERCENT` (15 Tage, 10 %) | `TREND_TAGE`, `STABIL_PROZENT` in `dist/aretrend-card.js` |
-| Farben `--tone-0` bis `--tone-4` und Verlauf der Skala in `style.css` | `TOENE_HELL`, `TOENE_DUNKEL`, `SKALA` in `dist/aretrend-card.js` |
+| `api.php?type=overview`: `stand`, `stufen`, `viren`, `are` (DE), `sentinella` (CH), `schaetzung` | `sensor.py` |
+| `api.php?type=virus`, `respiratory` (DE), `sentinella` (CH), `schaetzung` (CH): Spalten von `punkte` | `VERLAEUFE` in `const.py`, `_verlauf()` in `sensor.py` |
+| Import per Cron (DE Minute 10 bis 20, CH Minute 42) | `ABRUF_MINUTE` in `const.py` |
+| `Web::ALT_WARN`, `Web::ALT_STARK` (DE 8 und 15 Tage, CH 15 und 22 Tage) | `LAENDER` in `aretrend-card.js` |
+| `Trend::TREND_DAYS`, `Trend::TREND_STABLE_PERCENT` (15 Tage, 10 %) | `TREND_TAGE`, `STABIL_PROZENT` in `aretrend-card.js` |
+| Farben `--tone-0` bis `--tone-4` und Verlauf der Skala in `style.css` | `TOENE_HELL`, `TOENE_DUNKEL`, `SKALA` in `aretrend-card.js` |
 
 ## Tests
 
-Die Tests laufen unter Linux oder WSL und brauchen Home Assistant in einer eigenen Python-Umgebung sowie Node.js mit Playwright.
+Die Tests laufen unter Linux oder WSL. Sie brauchen Home Assistant in einer eigenen Python-Umgebung und für `--ui` sowie die Vorschau Node.js mit Playwright. Fehlen in dieser Umgebung Pakete, die das Frontend beim Start braucht (etwa `hassil`, `home-assistant-intents`, `numpy`, `PyTurboJPEG`), bleibt die Oberfläche bei "Loading data" stehen. Dann die Versionen aus `homeassistant/package_constraints.txt` nachinstallieren.
 
 ```bash
-# Home Assistant mit beiden Paketen gegen den Testserver (tests/mock_api.py)
-HASS=/pfad/zur/venv/bin/hass ZUSTAENDE=tests/zustaende.json tests/ha_lauf.sh
-# dasselbe mit Fehlern der API: alle Sensoren müssen "unavailable" sein
-HASS=/pfad/zur/venv/bin/hass tests/ha_lauf.sh fehler
-# Card im Browser mit den Zuständen aus dem ersten Lauf, hell und dunkel, mit Screenshots
+# Integration in einem echten Home Assistant gegen den Testserver (tests/mock_api.py):
+# Einrichtungsdialog für beide Länder, alle Sensoren, Neuladen, Diagnose, Auslieferung der Card.
+# --ui prüft zusätzlich die Card im echten Frontend, --zustaende schreibt die Zustände für die Vorschau.
+HASS=/pfad/zur/venv/bin/hass python3 tests/ha_lauf.py --ui --zustaende tests/zustaende.json
+# dasselbe mit Fehlern der API: Die Einträge müssen auf einen neuen Versuch warten.
+HASS=/pfad/zur/venv/bin/hass python3 tests/ha_lauf.py --fehler
+# Card allein im Browser, hell und dunkel, mit fehlenden Sensoren, mit Screenshots
 node tests/vorschau.mjs tests/zustaende.json vorschau
 ```
 
-Der Testserver bildet die Felder der beiden APIs nach (Stand aretrend.de 1.9.1, aretrend.ch 1.8.8), die Zahlen sind erfunden.
+Der Testserver bildet die Felder der beiden APIs nach (Stand aretrend.de 1.9.1, aretrend.ch 1.8.8), die Zahlen sind erfunden. Die Umgebungsvariablen `ARETREND_TEST_URL_DE` und `ARETREND_TEST_URL_CH` lenken die Integration auf ihn um.
 
 ## Version
 
-Schema MAJOR.MINOR.PATCH wie bei aretrend.de und aretrend.ch: MINOR für neue Sensoren oder sichtbare Funktionen der Card, PATCH für Korrekturen, Texte und Darstellung. Die Nummer steht in `dist/aretrend-card.js` (`VERSION`), im Kopf beider Pakete, im User-Agent der Pakete und oben in `CHANGELOG.md`.
+Schema MAJOR.MINOR.PATCH wie bei aretrend.de und aretrend.ch: MINOR für neue Sensoren oder sichtbare Funktionen, PATCH für Korrekturen, Texte und Darstellung. Die Nummer steht in `manifest.json`, in `const.py` (`VERSION`), in `aretrend-card.js` (`VERSION`) und oben in `CHANGELOG.md`.
 
 ## Quellen und Namensnennung
 
@@ -172,4 +155,4 @@ Schema MAJOR.MINOR.PATCH wie bei aretrend.de und aretrend.ch: MINOR für neue Se
 
 ## Lizenz
 
-Code unter der [Apache License 2.0](LICENSE). Wer die Card oder die Pakete weitergibt, muss die Datei `NOTICE` mitgeben und geänderte Dateien als geändert kennzeichnen. Die abgerufenen Daten unterliegen den Bedingungen ihrer Quellen (siehe oben).
+Code unter der [Apache License 2.0](LICENSE). Wer die Integration oder die Card weitergibt, muss die Datei `NOTICE` mitgeben und geänderte Dateien als geändert kennzeichnen. Die abgerufenen Daten unterliegen den Bedingungen ihrer Quellen (siehe oben).

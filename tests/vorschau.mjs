@@ -16,7 +16,7 @@ const hier = dirname(fileURLToPath(import.meta.url));
 const zustaende = JSON.parse(readFileSync(resolve(process.argv[2]), 'utf8'));
 const aus = resolve(process.argv[3] || 'vorschau');
 mkdirSync(aus, { recursive: true });
-const card = readFileSync(resolve(hier, '../dist/aretrend-card.js'), 'utf8');
+const card = readFileSync(resolve(hier, '../custom_components/aretrend/frontend/aretrend-card.js'), 'utf8');
 
 // Farben des Standardthemas von Home Assistant, nur was die Card nutzt.
 const THEMA = {

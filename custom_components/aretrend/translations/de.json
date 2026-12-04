@@ -1,0 +1,16 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "AREtrend einrichten",
+        "description": "Welches Land soll diese Instanz zeigen? Für Deutschland und die Schweiz die Integration zweimal hinzufügen.",
+        "data": { "land": "Land" },
+        "data_description": { "land": "Deutschland: Daten des RKI über aretrend.de. Schweiz: Daten des BAG über aretrend.ch." }
+      }
+    },
+    "abort": { "already_configured": "Dieses Land ist bereits eingerichtet. Beide Länder sind schon vorhanden, wenn keine Auswahl mehr bleibt." }
+  },
+  "selector": {
+    "land": { "options": { "de": "Deutschland (aretrend.de)", "ch": "Schweiz (aretrend.ch)" } }
+  }
+}

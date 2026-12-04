@@ -49,3 +49,15 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
   den Text des bestehenden Releases an. Claude kann Releases nicht direkt anlegen.
 - Nach jeder freigegebenen Version eine kurze Zusammenfassung für Discord im Chat zeigen: fette Überschrift
   **AREtrend HA <Version>**, zwei bis drei Punkte mit 🔹, kurz die Wirkung.
+
+## Erkenntnisse
+
+- Die Card bindet Home Assistant per `add_extra_js_url` nur beim Laden der Seite ein. War die Seite vor dem Einrichten
+  offen, fehlt sie bis zum Neuladen. Eine zusätzliche Lovelace-Ressource ändert daran nichts (getestet).
+- Icon und Logo aus `brand/` zeigt Home Assistant erst ab 2026.3. Der Platzhalter beim Update-Eintrag von HACS kommt
+  aus der zentralen Bildsammlung und ist nicht beeinflussbar.
+- Vorschläge im Reiter "Nach Entität" kommen über `getEntitySuggestion` im Eintrag von `window.customCards`.
+- Testumgebung: Home Assistant ab 2026.3 braucht Python 3.14.2. Für das Frontend fehlen nach `pip install` Pakete
+  (`hassil`, `home-assistant-intents`, `numpy`, `PyTurboJPEG` mit libturbojpeg, `aiohasupervisor`), Versionen aus
+  `package_constraints.txt`. Testkonfiguration braucht `recorder:` und `history:`. `url_path` eines Dashboards muss
+  einen Bindestrich enthalten. `customElements.get()` taugt im Browser-Test nicht als Probe, `window.customCards` schon.

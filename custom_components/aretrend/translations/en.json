@@ -4,13 +4,27 @@
       "user": {
         "title": "Set up AREtrend",
         "description": "Which country should this entry show? Add the integration twice for Germany and Switzerland.",
-        "data": { "land": "Country" },
-        "data_description": { "land": "Germany: RKI data via aretrend.de. Switzerland: FOPH data via aretrend.ch." }
+        "data": {
+          "land": "Country"
+        },
+        "data_description": {
+          "land": "Germany: RKI data via aretrend.de. Switzerland: FOPH data via aretrend.ch."
+        }
       }
     },
-    "abort": { "already_configured": "This country is already set up." }
+    "abort": {
+      "already_configured": "This country is already set up."
+    },
+    "create_entry": {
+      "neu_laden": "{titel} is set up.\n\nTo make the **AREtrend** card available in your dashboards, reload the page once: Ctrl+F5 on a computer (Mac: Cmd+Shift+R), or close and reopen the Home Assistant app. Without a reload the dashboard reports \"Custom element doesn't exist: aretrend-card\"."
+    }
   },
   "selector": {
-    "land": { "options": { "de": "Germany (aretrend.de)", "ch": "Switzerland (aretrend.ch)" } }
+    "land": {
+      "options": {
+        "de": "Germany (aretrend.de)",
+        "ch": "Switzerland (aretrend.ch)"
+      }
+    }
   }
 }

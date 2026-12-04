@@ -124,6 +124,7 @@ def main() -> int:
             pruefe(land in optionen, f"{land} ist wählbar (Auswahl {optionen})")
             _, e = anfrage("POST", f"/api/config/config_entries/flow/{f['flow_id']}", token, {"land": land})
             pruefe(e.get("type") == "create_entry", f"Eintrag {land} angelegt: {e.get('title')}")
+            pruefe(e.get("description") == "neu_laden", f"Meldung nach dem Einrichten weist auf Neuladen hin ({land})")
         _, f = anfrage("POST", "/api/config/config_entries/flow", token, {"handler": "aretrend"})
         pruefe(f.get("type") == "abort" and f.get("reason") == "already_configured",
                "dritter Versuch bricht ab, beide Länder vorhanden")

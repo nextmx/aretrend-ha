@@ -4,13 +4,27 @@
       "user": {
         "title": "AREtrend einrichten",
         "description": "Welches Land soll diese Instanz zeigen? Für Deutschland und die Schweiz die Integration zweimal hinzufügen.",
-        "data": { "land": "Land" },
-        "data_description": { "land": "Deutschland: Daten des RKI über aretrend.de. Schweiz: Daten des BAG über aretrend.ch." }
+        "data": {
+          "land": "Land"
+        },
+        "data_description": {
+          "land": "Deutschland: Daten des RKI über aretrend.de. Schweiz: Daten des BAG über aretrend.ch."
+        }
       }
     },
-    "abort": { "already_configured": "Dieses Land ist bereits eingerichtet. Beide Länder sind schon vorhanden, wenn keine Auswahl mehr bleibt." }
+    "abort": {
+      "already_configured": "Dieses Land ist bereits eingerichtet. Beide Länder sind schon vorhanden, wenn keine Auswahl mehr bleibt."
+    },
+    "create_entry": {
+      "neu_laden": "{titel} ist eingerichtet.\n\nDamit die Card **AREtrend** im Dashboard erscheint, lade die Seite jetzt einmal neu: am Computer mit Strg+F5 (Mac: Cmd+Shift+R), in der App von Home Assistant die App schließen und neu öffnen. Ohne Neuladen meldet das Dashboard \"Custom element doesn't exist: aretrend-card\"."
+    }
   },
   "selector": {
-    "land": { "options": { "de": "Deutschland (aretrend.de)", "ch": "Schweiz (aretrend.ch)" } }
+    "land": {
+      "options": {
+        "de": "Deutschland (aretrend.de)",
+        "ch": "Schweiz (aretrend.ch)"
+      }
+    }
   }
 }

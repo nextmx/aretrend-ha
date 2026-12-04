@@ -3,6 +3,11 @@
 Schema und Regeln im README, Abschnitt "Version". Neueste Version zuerst. Jede Version ist ein Abschnitt
 `## <Version> (<Datum>)`. Sein Inhalt wird beim Push unverändert zum Text des Releases auf GitHub.
 
+## 0.10.2 (04.12.2026)
+
+- **Hinweis nach dem Einrichten:** Die Meldung am Ende von "Integration hinzufügen" sagt jetzt, dass die Seite einmal neu geladen werden muss (Strg+F5, in der App neu öffnen). Ohne Neuladen meldet das Dashboard "Custom element doesn't exist: aretrend-card", weil Home Assistant die Card nur beim Laden der Seite einbindet.
+- **README:** neuer Abschnitt "Fehlerbehebung".
+
 ## 0.10.1 (04.12.2026)
 
 - **Icon und Logo** für die Integration, aus dem Icon von aretrend.de. Home Assistant zeigt sie ab 2026.3 auf der Seite der Integration statt "icon not available".

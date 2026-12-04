@@ -22,6 +22,8 @@ Voraussetzung: Home Assistant 2025.10 oder neuer mit [HACS](https://hacs.xyz). G
 2. **Land einrichten:** Einstellungen, Geräte & Dienste, "Integration hinzufügen", "AREtrend" suchen und das Land wählen. Für Deutschland und die Schweiz die Integration zweimal hinzufügen, je Land ein Eintrag.
 3. **Card ins Dashboard:** Im Dashboard "Karte hinzufügen". Im Reiter "Nach Entität" einen Sensor von AREtrend wählen, etwa "SARS-CoV-2". Unter den Vorschlägen stehen nach den Kacheln von Home Assistant die Cards "AREtrend Deutschland" bzw. "AREtrend Schweiz", vollständig und kompakt. Alternativ im Reiter "Nach Karte" unter den benutzerdefinierten Karten "AREtrend" wählen. Der Editor bietet alle Einstellungen an.
 
+**Wichtig nach Schritt 2:** Die Seite einmal neu laden (am Computer Strg+F5, Mac Cmd+Shift+R, in der App von Home Assistant die App schließen und neu öffnen). Home Assistant bindet die Card nur beim Laden der Seite ein. War die Seite schon offen, bevor die Integration lief, kennt sie die Card noch nicht. Die Meldung nach dem Einrichten weist darauf hin.
+
 Eine Datei muss dafür niemand anfassen. Die Integration liefert die Card selbst aus und meldet sie im Frontend an, eine Ressource im Dashboard ist nicht nötig. Updates kommen über HACS für Integration und Card zusammen. Nach einem Update einmal neu starten und die Seite im Browser neu laden.
 
 Ohne HACS: Den Ordner `custom_components/aretrend` nach `<config>/custom_components/aretrend` kopieren und neu starten. Weiter mit Schritt 2.
@@ -100,6 +102,17 @@ automation:
             Stufe {{ states('sensor.aretrend_de_sars_cov_2') }},
             Trend {{ state_attr('sensor.aretrend_de_sars_cov_2', 'trend') }}.
 ```
+
+## Fehlerbehebung
+
+| Meldung oder Bild | Ursache | Abhilfe |
+| --- | --- | --- |
+| "Custom element doesn't exist: aretrend-card" oder "Custom element not found" | Die Seite wurde geladen, bevor die Integration lief. Home Assistant bindet die Card nur beim Laden der Seite ein. | Seite neu laden (Strg+F5), in der App die App neu öffnen. Hilft das nicht: Home Assistant neu starten, prüfen, dass unter Geräte & Dienste mindestens ein Eintrag "AREtrend" geladen ist, dann erneut neu laden. |
+| Card meldet "Sensor nicht gefunden" | Für dieses Land gibt es keinen Eintrag, oder aretrend war beim Start nicht erreichbar | Land unter Geräte & Dienste hinzufügen. Steht der Eintrag auf "Fehler, wird wiederholt", wartet Home Assistant auf den nächsten Versuch. |
+| Sensoren "nicht verfügbar" | Der letzte Abruf ist gescheitert | Diagnosedaten des Eintrags herunterladen, dort steht der Fehler. Der nächste Abruf kommt zur vollen Stunde plus 25 (DE) bzw. 50 (CH) Minuten. |
+| "icon not available" auf der Seite der Integration | Home Assistant vor 2026.3 | Home Assistant aktualisieren. Das Icon kommt aus `brand/` der Integration. |
+| Platzhalter-Icon beim Update-Eintrag von HACS | HACS holt dieses Bild aus der zentralen Bildsammlung, nicht aus der Integration | Nicht von AREtrend beeinflussbar, ohne Folgen |
+| Sensoren heißen `..._2` | Die YAML-Pakete aus 0.9.0 sind noch eingebunden | Pakete und Ressource `/local/aretrend-card.js` entfernen, die `_2`-Sensoren löschen, neu starten |
 
 ## Abruf und Last
 

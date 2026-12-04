@@ -72,6 +72,15 @@ await page.evaluate(`(${finde})('aretrend-card')[0].shadowRoot.querySelector('.z
 await page.waitForTimeout(2000);
 const mehrInfo = await page.evaluate(`(${finde})('ha-more-info-dialog').length`);
 await page.screenshot({ path: `${aus}/ha-moreinfo.png` });
+// Text der Meldung nach dem Einrichten (Hinweis auf Neuladen), wie die Oberfläche ihn auf Deutsch lädt
+const meldung = await page.evaluate(async () => {
+  const hass = document.querySelector('home-assistant').hass;
+  const r = await hass.callWS({ type: 'frontend/get_translations', language: 'de', category: 'config', integration: ['aretrend'] });
+  return r.resources['component.aretrend.config.create_entry.neu_laden'] || '';
+});
+console.log('  Meldung nach dem Einrichten:', meldung.split('\n')[2]?.slice(0, 80));
+const meldungOk = meldung.includes('Strg+F5');
+
 // Dialog "Zum Dashboard hinzufügen", Reiter "Nach Entität": Ein Sensor von AREtrend muss die Card vorschlagen.
 let vorschlagOk = false;
 try {
@@ -129,6 +138,6 @@ await page.waitForTimeout(4000);
 await page.screenshot({ path: `${aus}/ha-integration.png` });
 await browser.close();
 
-const ok = JSON.stringify(zeilen) === '[5,9]' && form > 100 && mehrInfo > 0 && !log.length && beispielOk && vorschlagOk;
+const ok = JSON.stringify(zeilen) === '[5,9]' && form > 100 && mehrInfo > 0 && !log.length && beispielOk && vorschlagOk && meldungOk;
 console.log(`  Formular ${form > 100 ? 'ok' : 'fehlt'}, Details ${mehrInfo ? 'ok' : 'fehlen'}, Konsole ${log.length ? JSON.stringify(log) : 'ohne Fehler'}`);
 process.exit(ok ? 0 : 1);

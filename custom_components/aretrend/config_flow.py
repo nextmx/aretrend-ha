@@ -22,7 +22,12 @@ class AretrendConfigFlow(ConfigFlow, domain=DOMAIN):
             land = user_input[CONF_LAND]
             await self.async_set_unique_id(land)
             self._abort_if_unique_id_configured()
-            return self.async_create_entry(title=TITEL[land], data={CONF_LAND: land})
+            # Das Frontend lädt die Card nur beim Laden der Seite. War die Seite schon offen, bevor die Integration lief,
+            # kennt sie die Card erst nach einem Neuladen. Darauf weist die Meldung nach dem Einrichten hin.
+            return self.async_create_entry(
+                title=TITEL[land], data={CONF_LAND: land}, description="neu_laden",
+                description_placeholders={"titel": TITEL[land]},
+            )
 
         schon = {e.unique_id for e in self._async_current_entries()}
         frei = [land for land in ("de", "ch") if land not in schon]

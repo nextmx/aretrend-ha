@@ -1,0 +1,11 @@
+AREtrend für Home Assistant
+Copyright 2026 Christian Fuchs (nextmx)
+
+Dieses Produkt steht unter der Apache License 2.0 (Datei LICENSE).
+https://github.com/nextmx/aretrend-ha
+
+Die Daten, die die Pakete abrufen, unterliegen eigenen Bedingungen:
+- Deutschland: Robert Koch-Institut (RKI), CC BY 4.0, aufbereitet von aretrend.de
+- Schweiz: Bundesamt für Gesundheit (BAG), aufbereitet von aretrend.ch.
+  Die Abwasserdaten enthalten eine Anlage in Liechtenstein.
+- COVID-19-Schätzung: Methode von Dominik Steiger

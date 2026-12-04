@@ -1,0 +1,44 @@
+# Legt bei jedem Push auf main einen Release an, sobald die Version in manifest.json neu ist.
+# Tag: v<Version>. Text: die Spalte "Änderung" der passenden Zeile in CHANGELOG.md.
+# Gibt es den Tag schon, passiert nichts. So reicht es, die Version zu erhöhen und zu pushen.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - custom_components/aretrend/manifest.json
+      - CHANGELOG.md
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version und Text lesen
+        id: v
+        run: |
+          version=$(jq -r .version custom_components/aretrend/manifest.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          # Zeile "| 0.10.1 | Datum | Änderung |" aus CHANGELOG.md, dritte Spalte
+          awk -F' \\| ' -v v="$version" '$1 == "| " v { sub(/ \|$/, "", $3); print $3 }' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "Version $version" > notes.md; fi
+          cat notes.md
+
+      - name: Release anlegen, falls neu
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "Release v$VERSION gibt es schon."
+            exit 0
+          fi
+          gh release create "v$VERSION" --target "$GITHUB_SHA" \
+            --title "AREtrend für Home Assistant $VERSION" --notes-file notes.md

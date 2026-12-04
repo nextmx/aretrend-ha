@@ -17,6 +17,7 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
 | `custom_components/aretrend/brand/` | Icon und Logo (ab HA 2026.3), aus `public/assets/icon.svg` von aretrend-de gerendert |
 | `custom_components/aretrend/translations/` | Texte des Dialogs (de, en); `strings.json` ist eine Kopie von `en.json` |
 | `beispiele/dashboard.yaml` | Beispiel-Dashboard; `tests/ui.mjs` lädt es ins echte Frontend und prüft jede Ansicht |
+| `.github/workflows/release.yml` | Release `v<Version>` mit Text aus `CHANGELOG.md`, sobald die Version neu ist |
 | `hacs.json` | Angaben für HACS (Typ Integration) |
 | `tests/mock_api.py` | Testserver mit den Feldern beider APIs |
 | `tests/ha_lauf.py` | echtes Home Assistant gegen den Testserver: Dialog, Sensoren, Neuladen, Diagnose, Card |
@@ -42,7 +43,7 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
 
 - Git: lokal committen und den Diff zeigen ist erlaubt, vor jedem Push fragen. Autor ist der Betreiber wie in
   aretrend-de und aretrend-ch, Claude steht als `Co-Authored-By` im Commit. Gearbeitet wird direkt in `main`.
-- Releases und Tags kann Claude nicht anlegen. Nach einem Push mit neuer Version dem Betreiber Titel und Text für den
-  Release `v<Version>` geben; HACS zeigt Versionen und Updates über Releases an.
+- Releases legt `.github/workflows/release.yml` nach dem Push selbst an, sobald die Version in `manifest.json` neu
+  ist. Text ist die Spalte "Änderung" der Zeile in `CHANGELOG.md`. Claude kann Releases nicht direkt anlegen.
 - Nach jeder freigegebenen Version eine kurze Zusammenfassung für Discord im Chat zeigen: fette Überschrift
   **AREtrend HA <Version>**, zwei bis drei Punkte mit 🔹, kurz die Wirkung.

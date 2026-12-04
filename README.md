@@ -156,7 +156,7 @@ Der Testserver bildet die Felder der beiden APIs nach (Stand aretrend.de 1.9.1, 
 
 ## Version
 
-Schema MAJOR.MINOR.PATCH wie bei aretrend.de und aretrend.ch: MINOR für neue Sensoren oder sichtbare Funktionen, PATCH für Korrekturen, Texte und Darstellung. Die Nummer steht in `manifest.json`, in `const.py` (`VERSION`), in `aretrend-card.js` (`VERSION`) und oben in `CHANGELOG.md`. Nach dem Push legt GitHub Actions (`.github/workflows/release.yml`) den Release `v<Version>` selbst an, mit dem Text der Zeile aus `CHANGELOG.md`. HACS bietet ihn dann als Update an.
+Schema MAJOR.MINOR.PATCH wie bei aretrend.de und aretrend.ch: MINOR für neue Sensoren oder sichtbare Funktionen, PATCH für Korrekturen, Texte und Darstellung. Die Nummer steht in `manifest.json`, in `const.py` (`VERSION`), in `aretrend-card.js` (`VERSION`) und oben in `CHANGELOG.md`. Nach dem Push legt GitHub Actions (`.github/workflows/release.yml`) den Release `v<Version>` selbst an, mit dem Abschnitt der Version aus `CHANGELOG.md` als Text. HACS bietet ihn dann als Update an.
 
 ## Quellen und Namensnennung
 

@@ -27,7 +27,8 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
 ## Regeln für jede Änderung
 
 1. Version an allen Stellen gleich setzen: `manifest.json`, `VERSION` in `const.py`, `VERSION` in
-   `aretrend-card.js`, oberste Zeile in `CHANGELOG.md`. Vor jedem Release nach der Versionsnummer fragen, mit Vorschlag.
+   `aretrend-card.js`, neuer Abschnitt `## <Version> (<Datum>)` oben in `CHANGELOG.md` (Markdown mit Punkten, wird
+   zum Text des Releases). Vor jedem Release nach der Versionsnummer fragen, mit Vorschlag.
 2. entity_ids und Namen der Attribute nicht ändern, ohne es als Bruch im CHANGELOG zu nennen. Card und Automationen
    der Nutzenden hängen daran.
 3. Wortlaut von Trend und Datenalter folgt den Seiten: DE wie `public/index.php` von aretrend-de, CH wie
@@ -44,6 +45,7 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
 - Git: lokal committen und den Diff zeigen ist erlaubt, vor jedem Push fragen. Autor ist der Betreiber wie in
   aretrend-de und aretrend-ch, Claude steht als `Co-Authored-By` im Commit. Gearbeitet wird direkt in `main`.
 - Releases legt `.github/workflows/release.yml` nach dem Push selbst an, sobald die Version in `manifest.json` neu
-  ist. Text ist die Spalte "Änderung" der Zeile in `CHANGELOG.md`. Claude kann Releases nicht direkt anlegen.
+  ist. Text ist der Abschnitt der Version in `CHANGELOG.md`. Ändert sich nur dieser Abschnitt, gleicht der Workflow
+  den Text des bestehenden Releases an. Claude kann Releases nicht direkt anlegen.
 - Nach jeder freigegebenen Version eine kurze Zusammenfassung für Discord im Chat zeigen: fette Überschrift
   **AREtrend HA <Version>**, zwei bis drei Punkte mit 🔹, kurz die Wirkung.

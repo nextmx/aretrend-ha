@@ -1,6 +1,6 @@
-# Legt bei jedem Push auf main einen Release an, sobald die Version in manifest.json neu ist.
-# Tag: v<Version>. Text: die Spalte "Änderung" der passenden Zeile in CHANGELOG.md.
-# Gibt es den Tag schon, passiert nichts. So reicht es, die Version zu erhöhen und zu pushen.
+# Legt bei jedem Push auf main den Release v<Version> an, sobald die Version in manifest.json neu ist.
+# Text: der Abschnitt "## <Version> (...)" aus CHANGELOG.md, mit Markdown.
+# Gibt es den Release schon, gleicht der Workflow nur seinen Text an CHANGELOG.md an.
 name: Release
 
 on:
@@ -26,18 +26,22 @@ jobs:
         run: |
           version=$(jq -r .version custom_components/aretrend/manifest.json)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          # Zeile "| 0.10.1 | Datum | Änderung |" aus CHANGELOG.md, dritte Spalte
-          awk -F' \\| ' -v v="$version" '$1 == "| " v { sub(/ \|$/, "", $3); print $3 }' CHANGELOG.md > notes.md
+          # Abschnitt "## <Version> (Datum)" bis zur nächsten Überschrift "## "
+          awk -v v="$version" '
+            /^## / { drin = (index($0, "## " v " ") == 1 || $0 == "## " v); next }
+            drin { print }
+          ' CHANGELOG.md | sed -e '/./,$!d' > notes.md
           if [ ! -s notes.md ]; then echo "Version $version" > notes.md; fi
           cat notes.md
 
-      - name: Release anlegen, falls neu
+      - name: Release anlegen oder Text angleichen
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.v.outputs.version }}
         run: |
           if gh release view "v$VERSION" >/dev/null 2>&1; then
-            echo "Release v$VERSION gibt es schon."
+            gh release edit "v$VERSION" --notes-file notes.md
+            echo "Release v$VERSION gab es schon, Text angeglichen."
             exit 0
           fi
           gh release create "v$VERSION" --target "$GITHUB_SHA" \

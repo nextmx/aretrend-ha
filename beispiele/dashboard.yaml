@@ -1,0 +1,137 @@
+# Beispiel-Dashboard für AREtrend
+#
+# Voraussetzung: Integration AREtrend für Deutschland und die Schweiz eingerichtet. Wer nur ein Land hat, löscht die
+# Karten des anderen Landes (land: de bzw. land: ch und die Sensoren sensor.aretrend_de_* bzw. sensor.aretrend_ch_*).
+#
+# Einfügen: Einstellungen, Dashboards, "Dashboard hinzufügen", "Neues Dashboard von Grund auf". Das neue Dashboard
+# öffnen, Stift oben rechts, Menü mit den drei Punkten, "Raw-Konfigurationseditor". Den ganzen Inhalt durch diese Datei
+# ersetzen und speichern.
+#
+# Die Ansicht "Übersicht" ist sofort voll, ihre Verläufe kommen direkt von aretrend. Die Ansicht "Verlauf" nutzt die
+# Aufzeichnung von Home Assistant und füllt sich erst mit der Zeit: Statistiken nach der ersten Stunde, sichtbare Linien
+# nach einigen Wochen. Dafür reicht sie danach beliebig weit zurück.
+
+title: AREtrend
+views:
+  - title: Übersicht
+    path: uebersicht
+    icon: mdi:chart-timeline-variant
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: custom:aretrend-card
+            land: de
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: custom:aretrend-card
+            land: ch
+            regionen: [schweiz, zuerich]
+            grid_options:
+              columns: full
+
+  - title: Verlauf
+    path: verlauf
+    icon: mdi:chart-line
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Deutschland
+          # Zahlenwerte mit Langzeitstatistik: Home Assistant hält sie unbegrenzt, auch nach Monaten.
+          - type: statistics-graph
+            title: COVID-19-Schätzung
+            entities:
+              - entity: sensor.aretrend_de_covid_schaetzung
+                name: Bundesweit
+            stat_types: [mean]
+            period: week
+            days_to_show: 180
+            chart_type: line
+            grid_options:
+              columns: full
+          # Stufen als Wörter: Zeitleiste, wann welche Stufe galt.
+          - type: history-graph
+            title: Stufen im Abwasser
+            hours_to_show: 2160
+            entities:
+              - entity: sensor.aretrend_de_sars_cov_2
+                name: SARS-CoV-2
+              - entity: sensor.aretrend_de_influenza
+                name: Influenza
+              - entity: sensor.aretrend_de_rsv
+                name: RSV
+              - entity: sensor.aretrend_de_are
+                name: ARE
+            grid_options:
+              columns: full
+      - type: grid
+        cards:
+          - type: heading
+            heading: Schweiz
+          - type: statistics-graph
+            title: Covid-Schätzung
+            entities:
+              - entity: sensor.aretrend_ch_schaetzung_schweiz
+                name: Schweiz
+              - entity: sensor.aretrend_ch_schaetzung_zuerich
+                name: Zürich
+            stat_types: [mean]
+            period: week
+            days_to_show: 180
+            chart_type: line
+            grid_options:
+              columns: full
+          - type: statistics-graph
+            title: Sentinella, positive Proben
+            entities:
+              - entity: sensor.aretrend_ch_sentinella_sars_cov_2
+                name: SARS-CoV-2
+              - entity: sensor.aretrend_ch_sentinella_influenza
+                name: Influenza
+              - entity: sensor.aretrend_ch_sentinella_rsv
+                name: RSV
+            stat_types: [mean]
+            period: week
+            days_to_show: 180
+            chart_type: line
+            grid_options:
+              columns: full
+          - type: history-graph
+            title: Stufen im Abwasser
+            hours_to_show: 2160
+            entities:
+              - entity: sensor.aretrend_ch_sars_cov_2
+                name: SARS-CoV-2
+              - entity: sensor.aretrend_ch_influenza_a
+                name: Influenza A
+              - entity: sensor.aretrend_ch_influenza_b
+                name: Influenza B
+              - entity: sensor.aretrend_ch_rsv
+                name: RSV
+            grid_options:
+              columns: full
+
+  - title: Kompakt
+    path: kompakt
+    icon: mdi:view-compact
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: custom:aretrend-card
+            land: de
+            kompakt: true
+            abschnitte: [abwasser]
+            titel: Abwasser Deutschland
+          - type: custom:aretrend-card
+            land: ch
+            kompakt: true
+            abschnitte: [abwasser]
+            titel: Abwasser Schweiz

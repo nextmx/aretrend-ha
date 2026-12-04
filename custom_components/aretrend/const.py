@@ -6,7 +6,7 @@ import os
 from typing import Final
 
 DOMAIN: Final = "aretrend"
-VERSION: Final = "0.10.0"
+VERSION: Final = "0.10.1"
 
 CONF_LAND: Final = "land"
 

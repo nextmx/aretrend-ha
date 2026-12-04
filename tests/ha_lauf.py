@@ -86,7 +86,7 @@ def main() -> int:
         (cfg / "configuration.yaml").write_text(
             "homeassistant:\n  name: Test\n  time_zone: Europe/Zurich\n  country: CH\n  language: de\n"
             f"http:\n  server_host: 127.0.0.1\n  server_port: {PORT}\n"
-            "frontend:\nconfig:\nlovelace:\nlogger:\n  default: warning\n"
+            "frontend:\nconfig:\nlovelace:\nrecorder:\nhistory:\nlogger:\n  default: warning\n"
         )
         modus = ["fehler"] if args.fehler else []
         for port, land in ((8801, "de"), (8802, "ch")):
@@ -176,11 +176,23 @@ def main() -> int:
         _, html = anfrage("GET", "/", roh=True)
         pruefe(b"/aretrend/aretrend-card.js?v=" in html, "Frontend lädt die Card ohne Ressource im Dashboard")
 
+        # Ab Home Assistant 2026.3 zeigt die Oberfläche das Icon aus custom_components/aretrend/brand.
+        code, bild = anfrage("GET", "/api/brands/integration/aretrend/icon.png", token, roh=True)
+        if code == 404 and b"brands" not in bild:
+            print("  (Home Assistant vor 2026.3 ohne eigene Brand-Bilder, Prüfung übersprungen)")
+        else:
+            lokal = (REPO / "custom_components" / "aretrend" / "brand" / "icon.png").read_bytes()
+            pruefe(code == 200 and bild == lokal, "Icon der Integration kommt aus brand/icon.png")
+
         n_mock = sum(1 for z in open(cfg / "mock_ch.log") if "api.php" in z)
         print(f"== Anfragen an den Testserver CH: {n_mock}")
 
         if args.ui and not args.fehler:
-            r = subprocess.run(["node", str(HIER / "ui.mjs"), BASIS, args.bilder])
+            import yaml  # PyYAML, nur für den Test des Beispiel-Dashboards
+
+            beispiel = cfg / "beispiel.json"
+            beispiel.write_text(json.dumps(yaml.safe_load((REPO / "beispiele" / "dashboard.yaml").read_text())))
+            r = subprocess.run(["node", str(HIER / "ui.mjs"), BASIS, args.bilder, str(beispiel)])
             pruefe(r.returncode == 0, "Card im echten Frontend ohne Fehler")
 
         print("== Warnungen und Fehler von Home Assistant")

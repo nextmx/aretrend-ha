@@ -21,7 +21,7 @@
  *   praefix: sensor.aretrend_de_  # nur nötig, wenn die Sensoren umbenannt wurden
  */
 
-const VERSION = '0.10.0';
+const VERSION = '0.10.1';
 
 /*
  * Einstellungen je Land. Die Schwellen des Datenalters stehen in beiden Projekten in Web::ALT_WARN und Web::ALT_STARK
@@ -107,8 +107,10 @@ function tageSeit(iso) {
 }
 
 class AretrendCard extends HTMLElement {
-  static getStubConfig() {
-    return { land: 'de' };
+  /* Startwert im Card-Editor: das Land, für das es Sensoren gibt, Deutschland zuerst. */
+  static getStubConfig(hass) {
+    const hat = (land) => !!hass?.states?.[`sensor.aretrend_${land}_stand`];
+    return { land: hat('de') || !hat('ch') ? 'de' : 'ch' };
   }
 
   /* Formular im Card-Editor von Home Assistant, ohne eigenes Editor-Element. */
@@ -503,8 +505,20 @@ if (!window.customCards.some((c) => c.type === 'aretrend-card')) {
     type: 'aretrend-card',
     name: 'AREtrend',
     description: 'Atemwegsviren im Abwasser, ARE oder Sentinella und COVID-19-Schätzung von aretrend.de und aretrend.ch',
-    preview: false,
+    preview: true,
     documentationURL: 'https://github.com/nextmx/aretrend-ha',
+    // Vorschlag im Dialog "Zum Dashboard hinzufügen", Reiter "Nach Entität": Wer dort einen Sensor von AREtrend
+    // wählt, bekommt die Card des passenden Landes angeboten, vollständig und kompakt.
+    getEntitySuggestion: (hass, entityId) => {
+      const m = /^sensor\.aretrend_(de|ch)_/.exec(entityId ?? '');
+      if (!m) return null;
+      const land = m[1];
+      const name = LAENDER[land].titel;
+      return [
+        { label: name, config: { type: 'custom:aretrend-card', land, ...(land === 'ch' ? { regionen: ['schweiz', 'zuerich'] } : {}) } },
+        { label: `${name} kompakt`, config: { type: 'custom:aretrend-card', land, kompakt: true, abschnitte: ['abwasser'] } },
+      ];
+    },
   });
 }
 

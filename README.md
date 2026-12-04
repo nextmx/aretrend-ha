@@ -16,17 +16,27 @@ Die Einstufung ist eine eigene Berechnung von AREtrend und kein Angebot des RKI 
 
 ## Installation
 
-Voraussetzung: Home Assistant 2025.10 oder neuer mit [HACS](https://hacs.xyz). Getestet mit 2026.2.
+Voraussetzung: Home Assistant 2025.10 oder neuer mit [HACS](https://hacs.xyz). Getestet mit 2026.2 und 2026.12. Das Icon der Integration erscheint ab 2026.3.
 
 1. **Herunterladen:** In HACS das Menü oben rechts öffnen, "Benutzerdefinierte Repositories", `https://github.com/nextmx/aretrend-ha` mit dem Typ "Integration" hinzufügen. Danach "AREtrend" suchen, herunterladen und Home Assistant neu starten.
 2. **Land einrichten:** Einstellungen, Geräte & Dienste, "Integration hinzufügen", "AREtrend" suchen und das Land wählen. Für Deutschland und die Schweiz die Integration zweimal hinzufügen, je Land ein Eintrag.
-3. **Card ins Dashboard:** Im Dashboard "Karte hinzufügen", nach "AREtrend" suchen. Der Editor bietet alle Einstellungen an.
+3. **Card ins Dashboard:** Im Dashboard "Karte hinzufügen". Im Reiter "Nach Entität" einen Sensor von AREtrend wählen, etwa "SARS-CoV-2". Unter den Vorschlägen stehen nach den Kacheln von Home Assistant die Cards "AREtrend Deutschland" bzw. "AREtrend Schweiz", vollständig und kompakt. Alternativ im Reiter "Nach Karte" unter den benutzerdefinierten Karten "AREtrend" wählen. Der Editor bietet alle Einstellungen an.
 
 Eine Datei muss dafür niemand anfassen. Die Integration liefert die Card selbst aus und meldet sie im Frontend an, eine Ressource im Dashboard ist nicht nötig. Updates kommen über HACS für Integration und Card zusammen. Nach einem Update einmal neu starten und die Seite im Browser neu laden.
 
 Ohne HACS: Den Ordner `custom_components/aretrend` nach `<config>/custom_components/aretrend` kopieren und neu starten. Weiter mit Schritt 2.
 
 Wer Version 0.9.0 mit den YAML-Paketen ausprobiert hat: Die Pakete `aretrend_de.yaml` und `aretrend_ch.yaml` sowie die Ressource `/local/aretrend-card.js` vorher entfernen und neu starten. Sonst bekommen die Sensoren der Integration den Zusatz `_2`.
+
+## Beispiel-Dashboard
+
+`beispiele/dashboard.yaml` ist ein fertiges Dashboard mit drei Ansichten: "Übersicht" mit beiden Cards, "Verlauf" mit Diagrammen von Home Assistant für Schätzung, Sentinella und Stufen, "Kompakt" mit der Viruslast beider Länder in Kurzform.
+
+1. Einstellungen, Dashboards, "Dashboard hinzufügen", "Neues Dashboard von Grund auf", Name "AREtrend".
+2. Das neue Dashboard öffnen, Stift oben rechts, Menü mit den drei Punkten, "Raw-Konfigurationseditor".
+3. Den ganzen Inhalt durch die Datei ersetzen und speichern.
+
+Wer nur ein Land eingerichtet hat, löscht die Karten des anderen. Die Ansicht "Verlauf" nutzt die Aufzeichnung von Home Assistant und füllt sich erst mit der Zeit. Die Verläufe in den Cards kommen dagegen direkt von aretrend und reichen sofort 26 Wochen zurück.
 
 ## Card in YAML
 
@@ -111,6 +121,8 @@ Die Minuten liegen kurz nach den Imports der beiden Seiten (aretrend.de zwischen
 | `custom_components/aretrend/diagnostics.py` | Diagnosedaten |
 | `custom_components/aretrend/frontend/aretrend-card.js` | Card `custom:aretrend-card`, ohne Framework |
 | `custom_components/aretrend/const.py` | Adressen, Minuten, Version |
+| `beispiele/dashboard.yaml` | Beispiel-Dashboard, im Test gegen das echte Frontend geprüft |
+| `custom_components/aretrend/brand/` | Icon und Logo, gerendert aus `public/assets/icon.svg` von aretrend-de |
 
 ## Abhängigkeiten zu aretrend.de und aretrend.ch
 
@@ -131,7 +143,7 @@ Die Tests laufen unter Linux oder WSL. Sie brauchen Home Assistant in einer eige
 
 ```bash
 # Integration in einem echten Home Assistant gegen den Testserver (tests/mock_api.py):
-# Einrichtungsdialog für beide Länder, alle Sensoren, Neuladen, Diagnose, Auslieferung der Card.
+# Einrichtungsdialog für beide Länder, alle Sensoren, Neuladen, Diagnose, Auslieferung von Card und Icon.
 # --ui prüft zusätzlich die Card im echten Frontend, --zustaende schreibt die Zustände für die Vorschau.
 HASS=/pfad/zur/venv/bin/hass python3 tests/ha_lauf.py --ui --zustaende tests/zustaende.json
 # dasselbe mit Fehlern der API: Die Einträge müssen auf einen neuen Versuch warten.

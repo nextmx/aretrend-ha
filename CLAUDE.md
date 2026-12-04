@@ -14,7 +14,9 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
 | `custom_components/aretrend/sensor.py` | Sensoren, entity_ids `sensor.aretrend_<land>_<key>`, Attribute für die Card |
 | `custom_components/aretrend/const.py` | Version, Adressen, Minuten, Liste der Verläufe |
 | `custom_components/aretrend/frontend/aretrend-card.js` | Card `custom:aretrend-card`, ohne Framework; `LAENDER` hält alles, was je Land verschieden ist |
+| `custom_components/aretrend/brand/` | Icon und Logo (ab HA 2026.3), aus `public/assets/icon.svg` von aretrend-de gerendert |
 | `custom_components/aretrend/translations/` | Texte des Dialogs (de, en); `strings.json` ist eine Kopie von `en.json` |
+| `beispiele/dashboard.yaml` | Beispiel-Dashboard; `tests/ui.mjs` lädt es ins echte Frontend und prüft jede Ansicht |
 | `hacs.json` | Angaben für HACS (Typ Integration) |
 | `tests/mock_api.py` | Testserver mit den Feldern beider APIs |
 | `tests/ha_lauf.py` | echtes Home Assistant gegen den Testserver: Dialog, Sensoren, Neuladen, Diagnose, Card |

@@ -21,7 +21,7 @@
  *   praefix: sensor.aretrend_de_  # nur nötig, wenn die Sensoren umbenannt wurden
  */
 
-const VERSION = '0.10.3';
+const VERSION = '0.10.4';
 
 /*
  * Einstellungen je Land. Die Schwellen des Datenalters stehen in beiden Projekten in Web::ALT_WARN und Web::ALT_STARK

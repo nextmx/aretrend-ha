@@ -3,6 +3,13 @@
 Schema und Regeln im README, Abschnitt "Version". Neueste Version zuerst. Jede Version ist ein Abschnitt
 `## <Version> (<Datum>)`. Sein Inhalt wird beim Push unverändert zum Text des Releases auf GitHub.
 
+## 0.10.4 (05.12.2026)
+
+- **Vorbereitung für den Standard-Store von HACS:** `hacs.json` nennt die Länder (Deutschland, Schweiz, Liechtenstein). In Home Assistant mit einem anderen Land blendet der Store AREtrend dann aus, als benutzerdefiniertes Repository bleibt es überall nutzbar.
+- **Manifest:** Kategorien für den Katalog (Öffentliche Warnungen, Gesundheit) und `@nextmx` als Codeowner.
+- **Prüfungen:** HACS Action und Hassfest laufen bei jedem Push und täglich (`.github/workflows/validate.yml`).
+- An Sensoren und Card ändert sich nichts.
+
 ## 0.10.3 (05.12.2026)
 
 - **Trendpfeil am Grundniveau:** Steht ein Virus in Deutschland nahe am Grundniveau ("Trend: kein Anstieg"), zeigt der Pfeil jetzt immer waagerecht, wie auf aretrend.de. Bisher übernahm die Card die gerechnete Richtung. aretrend.de lieferte bis 1.9.1 bei Influenza "steigend" zusammen mit dem Grundniveau, der Pfeil zeigte dann nach oben und daneben stand "kein Anstieg". aretrend.de 1.10.0 behebt das auf dem Server, die Card verlässt sich trotzdem nicht mehr darauf.

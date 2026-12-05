@@ -21,7 +21,7 @@
  *   praefix: sensor.aretrend_de_  # nur nötig, wenn die Sensoren umbenannt wurden
  */
 
-const VERSION = '0.10.2';
+const VERSION = '0.10.3';
 
 /*
  * Einstellungen je Land. Die Schwellen des Datenalters stehen in beiden Projekten in Web::ALT_WARN und Web::ALT_STARK
@@ -352,7 +352,11 @@ class AretrendCard extends HTMLElement {
         html += `<div class="klein">Messdaten bis ${this._alter(a.datum)}</div>`;
       }
     }
-    const badge = istAre ? '<span class="badge platz" aria-hidden="true"></span>' : this._badge(a.trend, titelBadge);
+    // Am Grundniveau immer waagerecht, wie die Karte auf aretrend.de und wie unten bei der Schätzung. Bis aretrend.de
+    // 1.9.1 kam dort bei Influenza "steigend" zusammen mit grundniveau an; der Pfeil zeigte dann nach oben, der Text
+    // "kein Anstieg". Der Server ist korrigiert, die Card verlässt sich trotzdem nicht darauf.
+    const badgeTrend = a.grundniveau === true ? 'stabil' : a.trend;
+    const badge = istAre ? '<span class="badge platz" aria-hidden="true"></span>' : this._badge(badgeTrend, titelBadge);
     return this._zeile(id, html, badge, this._sparkline(a.verlauf, farbe, !istAre));
   }
 

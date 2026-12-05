@@ -52,6 +52,13 @@ await page.waitForTimeout(6000);
 await page.screenshot({ path: `${aus}/ha-dashboard.png`, fullPage: true });
 const zeilen = await page.evaluate(`(${finde})('aretrend-card').map((c) => c.shadowRoot.querySelectorAll('.zeile:not(.leer)').length)`);
 console.log('  Zeilen je Card:', JSON.stringify(zeilen));
+// RSV DE liefert der Testserver mit grundniveau und trend "steigend" (wie aretrend.de bis 1.9.1 bei Influenza): Der
+// Pfeil muss waagerecht sein und der Text "kein Anstieg" lauten.
+const rsv = await page.evaluate(`(() => { const z = (${finde})('aretrend-card')[0].shadowRoot
+  .querySelector('.zeile[data-entity="sensor.aretrend_de_rsv"]');
+  return z ? { badge: z.querySelector('.badge')?.className, text: z.querySelector('.text')?.textContent } : null; })()`);
+const grundOk = !!rsv && /\bflach\b/.test(rsv.badge || '') && (rsv.text || '').includes('Trend: kein Anstieg');
+console.log('  RSV am Grundniveau:', JSON.stringify(rsv?.badge), grundOk ? 'waagerecht, kein Anstieg' : 'FEHLER');
 
 const form = await page.evaluate(async () => {
   const hass = document.querySelector('home-assistant').hass;
@@ -138,6 +145,6 @@ await page.waitForTimeout(4000);
 await page.screenshot({ path: `${aus}/ha-integration.png` });
 await browser.close();
 
-const ok = JSON.stringify(zeilen) === '[5,9]' && form > 100 && mehrInfo > 0 && !log.length && beispielOk && vorschlagOk && meldungOk;
+const ok = JSON.stringify(zeilen) === '[5,9]' && grundOk && form > 100 && mehrInfo > 0 && !log.length && beispielOk && vorschlagOk && meldungOk;
 console.log(`  Formular ${form > 100 ? 'ok' : 'fehlt'}, Details ${mehrInfo ? 'ok' : 'fehlen'}, Konsole ${log.length ? JSON.stringify(log) : 'ohne Fehler'}`);
 process.exit(ok ? 0 : 1);

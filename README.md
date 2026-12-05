@@ -165,7 +165,7 @@ HASS=/pfad/zur/venv/bin/hass python3 tests/ha_lauf.py --fehler
 node tests/vorschau.mjs tests/zustaende.json vorschau
 ```
 
-Der Testserver bildet die Felder der beiden APIs nach (Stand aretrend.de 1.9.1, aretrend.ch 1.8.8), die Zahlen sind erfunden. Die Umgebungsvariablen `ARETREND_TEST_URL_DE` und `ARETREND_TEST_URL_CH` lenken die Integration auf ihn um.
+Der Testserver bildet die Felder der beiden APIs nach (Stand aretrend.de 1.10.0, aretrend.ch 1.8.8), die Zahlen sind erfunden. Die Umgebungsvariablen `ARETREND_TEST_URL_DE` und `ARETREND_TEST_URL_CH` lenken die Integration auf ihn um.
 
 ## Version
 

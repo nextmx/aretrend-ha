@@ -82,7 +82,9 @@ def overview_de():
         'viren': {
             'sars-cov-2': virus_de('sars-cov-2', 'SARS-CoV-2', 93.55, 'steigend', 0.8727, 9),
             'influenza': virus_de('influenza', 'Influenza', 31.2, 'stabil', 0.04, 9),
-            'rsv': virus_de('rsv', 'RSV', 8.0, 'stabil', None, 16, grund=True),
+            # Wie aretrend.de bis 1.9.1 bei Influenza: am Grundniveau, aber mit gerechneter Richtung. Die Card muss den
+            # Pfeil trotzdem waagerecht zeichnen (tests/ui.mjs prüft das).
+            'rsv': virus_de('rsv', 'RSV', 8.0, 'steigend', None, 16, grund=True),
         },
         'anlagen': {}, 'dzf': None, 'dzf_fehler': None,
         'schaetzung': {'woche': '2026-W48', 'wochenstart': '2026-11-23', 'wochenende': '2026-11-29',

@@ -3,6 +3,11 @@
 Schema und Regeln im README, Abschnitt "Version". Neueste Version zuerst. Jede Version ist ein Abschnitt
 `## <Version> (<Datum>)`. Sein Inhalt wird beim Push unverändert zum Text des Releases auf GitHub.
 
+## 0.10.3 (05.12.2026)
+
+- **Trendpfeil am Grundniveau:** Steht ein Virus in Deutschland nahe am Grundniveau ("Trend: kein Anstieg"), zeigt der Pfeil jetzt immer waagerecht, wie auf aretrend.de. Bisher übernahm die Card die gerechnete Richtung. aretrend.de lieferte bis 1.9.1 bei Influenza "steigend" zusammen mit dem Grundniveau, der Pfeil zeigte dann nach oben und daneben stand "kein Anstieg". aretrend.de 1.10.0 behebt das auf dem Server, die Card verlässt sich trotzdem nicht mehr darauf.
+- **Tests:** Der Testserver liefert für RSV Deutschland diesen widersprüchlichen Fall, `tests/ui.mjs` prüft den waagerechten Pfeil.
+
 ## 0.10.2 (04.12.2026)
 
 - **Hinweis nach dem Einrichten:** Die Meldung am Ende von "Integration hinzufügen" sagt jetzt, dass die Seite einmal neu geladen werden muss (Strg+F5, in der App neu öffnen). Ohne Neuladen meldet das Dashboard "Custom element doesn't exist: aretrend-card", weil Home Assistant die Card nur beim Laden der Seite einbindet.

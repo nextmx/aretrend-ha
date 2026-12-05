@@ -1,0 +1,29 @@
+# Prüfungen, die HACS für die Aufnahme in den Standard-Store verlangt (https://hacs.xyz/docs/publish/include/):
+# HACS Action (Kategorie Integration, ohne ignore) und Hassfest von Home Assistant. Läuft bei jedem Push, bei Pull
+# Requests, einmal täglich (neue Regeln von Home Assistant fallen so ohne eigenen Push auf) und von Hand.
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  hacs:
+    name: HACS Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  hassfest:
+    name: Hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master

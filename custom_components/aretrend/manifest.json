@@ -1,7 +1,7 @@
 {
   "domain": "aretrend",
   "name": "AREtrend",
-  "codeowners": [],
+  "codeowners": ["@nextmx"],
   "config_flow": true,
   "dependencies": ["frontend", "http"],
   "documentation": "https://github.com/nextmx/aretrend-ha",

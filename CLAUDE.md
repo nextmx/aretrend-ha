@@ -18,7 +18,8 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
 | `custom_components/aretrend/translations/` | Texte des Dialogs (de, en); `strings.json` ist eine Kopie von `en.json` |
 | `beispiele/dashboard.yaml` | Beispiel-Dashboard; `tests/ui.mjs` lädt es ins echte Frontend und prüft jede Ansicht |
 | `.github/workflows/release.yml` | Release `v<Version>` mit Text aus `CHANGELOG.md`, sobald die Version neu ist |
-| `hacs.json` | Angaben für HACS (Typ Integration) |
+| `.github/workflows/validate.yml` | HACS Action und Hassfest, Voraussetzung für den Standard-Store von HACS |
+| `hacs.json` | Angaben für HACS (Typ Integration), Länder DE, CH, LI |
 | `tests/mock_api.py` | Testserver mit den Feldern beider APIs |
 | `tests/ha_lauf.py` | echtes Home Assistant gegen den Testserver: Dialog, Sensoren, Neuladen, Diagnose, Card |
 | `tests/ui.mjs` | Card im echten Frontend (von `ha_lauf.py --ui` aufgerufen) |

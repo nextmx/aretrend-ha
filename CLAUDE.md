@@ -49,7 +49,8 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
   ist. Text ist der Abschnitt der Version in `CHANGELOG.md`. Ändert sich nur dieser Abschnitt, gleicht der Workflow
   den Text des bestehenden Releases an. Claude kann Releases nicht direkt anlegen.
 - Nach jeder freigegebenen Version eine kurze Zusammenfassung für Discord im Chat zeigen: fette Überschrift
-  **AREtrend HA <Version>**, zwei bis drei Punkte mit 🔹, kurz die Wirkung.
+  **AREtrend Home Assistant <Version>** (ausgeschrieben, nicht "HA"), zwei bis drei Punkte mit 🔹 und je einer
+  Leerzeile dazwischen, kurz die Wirkung.
 
 ## Erkenntnisse
 

@@ -148,7 +148,7 @@ def _schaetzung_de() -> Beschreibung:
             "methode": "Dominik Steiger",
             "niedrig": _runde(s.get("niedrig")),
             "hoch": _runde(s.get("hoch")),
-            "einheit": "Infektionen je 100.000 Menschen und Woche",
+            "einheit": "Infektionen pro 100.000 Menschen und Woche",
             "woche": s.get("woche"),
             "wochenstart": s.get("wochenstart"),
             "datum": s.get("datum"),
@@ -243,8 +243,8 @@ SENSOREN: dict[str, list[Beschreibung]] = {
         _sentinella("sars-cov-2", "sentinella_sars_cov_2", "SARS-CoV-2"),
         _sentinella("influenza", "sentinella_influenza", "Influenza"),
         _sentinella("respiratory_syncytial_virus", "sentinella_rsv", "RSV"),
-        _schaetzung_ch("schweiz", "schaetzung_schweiz", "Covid-Schätzung Schweiz"),
-        _schaetzung_ch("zuerich", "schaetzung_zuerich", "Covid-Schätzung Zürich"),
+        _schaetzung_ch("schweiz", "schaetzung_schweiz", "COVID-19-Schätzung Schweiz"),
+        _schaetzung_ch("zuerich", "schaetzung_zuerich", "COVID-19-Schätzung Zürich"),
     ],
 }
 

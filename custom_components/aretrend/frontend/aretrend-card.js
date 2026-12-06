@@ -13,7 +13,7 @@
  *   land: de                      # de oder ch
  *   titel: AREtrend Deutschland   # Überschrift, leer lassen für den Standard
  *   abschnitte: [abwasser, are, schaetzung]   # DE: abwasser, are, schaetzung; CH: abwasser, sentinella, schaetzung
- *   regionen: [schweiz]           # nur CH: Regionen der Covid-Schätzung (schweiz, zuerich)
+ *   regionen: [schweiz]           # nur CH: Regionen der COVID-19-Schätzung (schweiz, zuerich)
  *   verlauf_aus: false            # true: ohne Sparkline der letzten Wochen
  *   skala_aus: false              # true: ohne Skala mit Marker bei Abwasser und ARE
  *   kompakt: false                # true: ohne Trendzeile, Skala und Datum
@@ -21,7 +21,7 @@
  *   praefix: sensor.aretrend_de_  # nur nötig, wenn die Sensoren umbenannt wurden
  */
 
-const VERSION = '0.10.4';
+const VERSION = '0.10.5';
 
 /*
  * Einstellungen je Land. Die Schwellen des Datenalters stehen in beiden Projekten in Web::ALT_WARN und Web::ALT_STARK
@@ -68,7 +68,7 @@ const LAENDER = {
     ueberschrift: {
       abwasser: 'Viruslast im Abwasser',
       sentinella: 'Sentinella: Anteil positiver Proben',
-      schaetzung: 'Covid-Schätzung',
+      schaetzung: 'COVID-19-Schätzung',
     },
   },
 };

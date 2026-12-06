@@ -3,6 +3,12 @@
 Schema und Regeln im README, Abschnitt "Version". Neueste Version zuerst. Jede Version ist ein Abschnitt
 `## <Version> (<Datum>)`. Sein Inhalt wird beim Push unverändert zum Text des Releases auf GitHub.
 
+## 0.10.5 (06.12.2026)
+
+- **Einheitliche Bezeichnung "COVID-19-Schätzung":** Die Card für die Schweiz hieß den Abschnitt bisher "Covid-Schätzung", die Sensoren "Covid-Schätzung Schweiz" und "Covid-Schätzung Zürich". Jetzt heißt es überall "COVID-19-Schätzung" wie in Deutschland. Die entity_ids bleiben gleich, nur die angezeigten Namen ändern sich. Wer einen Sensor selbst umbenannt hat, behält seinen Namen.
+- **Einheit:** Das Attribut `einheit` der deutschen Schätzung lautet jetzt "Infektionen pro 100.000 Menschen und Woche" wie in der Schweiz und in der Card (bisher "je").
+- **Beispiel-Dashboard:** Titel "Sentinella: Anteil positiver Proben" wie in der Card.
+
 ## 0.10.4 (05.12.2026)
 
 - **Vorbereitung für den Standard-Store von HACS:** `hacs.json` nennt die Länder (Deutschland, Schweiz, Liechtenstein). In Home Assistant mit einem anderen Land blendet der Store AREtrend dann aus, als benutzerdefiniertes Repository bleibt es überall nutzbar.

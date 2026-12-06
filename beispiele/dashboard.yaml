@@ -75,7 +75,7 @@ views:
           - type: heading
             heading: Schweiz
           - type: statistics-graph
-            title: Covid-Schätzung
+            title: COVID-19-Schätzung
             entities:
               - entity: sensor.aretrend_ch_schaetzung_schweiz
                 name: Schweiz
@@ -88,7 +88,7 @@ views:
             grid_options:
               columns: full
           - type: statistics-graph
-            title: Sentinella, positive Proben
+            title: "Sentinella: Anteil positiver Proben"
             entities:
               - entity: sensor.aretrend_ch_sentinella_sars_cov_2
                 name: SARS-CoV-2

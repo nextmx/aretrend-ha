@@ -58,7 +58,7 @@ regionen: [schweiz, zuerich]
 | `land` | (Pflicht) | `de` oder `ch` |
 | `titel` | AREtrend Deutschland bzw. AREtrend Schweiz | Überschrift |
 | `abschnitte` | DE: `abwasser`, `are`, `schaetzung`; CH: `abwasser`, `sentinella`, `schaetzung` | Auswahl und Reihenfolge der Abschnitte |
-| `regionen` | `[schweiz]` | nur CH: Regionen der Covid-Schätzung, `schweiz` und `zuerich` |
+| `regionen` | `[schweiz]` | nur CH: Regionen der COVID-19-Schätzung, `schweiz` und `zuerich` |
 | `verlauf_aus` | `false` | `true` blendet den Verlauf aus |
 | `skala_aus` | `false` | `true` blendet die Skala aus |
 | `kompakt` | `false` | `true` zeigt nur Bezeichnung und Stufe oder Wert |
@@ -79,7 +79,7 @@ Jedes Land erscheint als eigenes Gerät "AREtrend Deutschland" oder "AREtrend Sc
 | `sensor.aretrend_ch_sars_cov_2`, `_influenza_a`, `_influenza_b`, `_rsv` | Stufe | `stufe`, `position`, `trend`, `aenderung`, `kw`, `datum`, `unter_bestimmungsgrenze`, `verlauf` |
 | `sensor.aretrend_de_are` | Stufe | `inzidenz`, `kalenderwoche`, `saison`, `verlauf` |
 | `sensor.aretrend_ch_sentinella_sars_cov_2`, `_influenza`, `_rsv` | Anteil positiver Proben in % | `proben`, `nachweise`, `ci_unten`, `ci_oben`, `trend`, `kw`, `verlauf` |
-| `sensor.aretrend_de_covid_schaetzung` | geschätzte Infektionen je 100.000 Menschen und Woche | `niedrig`, `hoch`, `woche`, `trend`, `grundniveau`, `verlauf` |
+| `sensor.aretrend_de_covid_schaetzung` | geschätzte Infektionen pro 100.000 Menschen und Woche | `niedrig`, `hoch`, `woche`, `trend`, `grundniveau`, `verlauf` |
 | `sensor.aretrend_ch_schaetzung_schweiz`, `_zuerich` | geschätzte Infektionen pro 100'000 Menschen und Woche | `von`, `bis`, `kw`, `trend`, `aenderung`, `verlauf` |
 
 `aenderung` ist die relative Änderung als Bruch (0.35 = +35 %). `verlauf` enthält die Werte der letzten 26 Wochen, `verlauf_daten` die zugehörigen Daten. Fehlt eine Woche, steht dort `null`. Diese beiden Attribute und `stufen` speichert Home Assistant nicht in seiner Datenbank, sie stehen jederzeit frisch im Zustand.
@@ -178,7 +178,7 @@ Bis zur Aufnahme in den Standard-Store von HACS wird AREtrend als benutzerdefini
 ## Quellen und Namensnennung
 
 - Deutschland: Robert Koch-Institut (RKI) und Umweltbundesamt, Abwassersurveillance AMELAG; RKI, GrippeWeb. Lizenz CC BY 4.0.
-- Schweiz: Bundesamt für Gesundheit (BAG), Abwassermonitoring und Sentinella. Die Abwasserdaten enthalten eine Anlage in Liechtenstein. Die Covid-Schätzung "Schweiz" rechnet ohne sie.
+- Schweiz: Bundesamt für Gesundheit (BAG), Abwassermonitoring und Sentinella. Die Abwasserdaten enthalten eine Anlage in Liechtenstein. Die COVID-19-Schätzung "Schweiz" rechnet ohne sie.
 - COVID-19-Schätzung: Methode von [Dominik Steiger](https://bsky.app/profile/dominiksteiger.bsky.social), Kalibrierung an der ONS Infection Survey.
 - Einstufung, Trend und Methode: [aretrend.de](https://aretrend.de) und [aretrend.ch](https://aretrend.ch), dort ist der Rechenweg erklärt.
 

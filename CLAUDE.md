@@ -36,7 +36,7 @@ Versionsnummern. Die Regeln für Menschen stehen im README.
    `Web::changeText()` und `Web::sentinellaTrendBadge()` von aretrend-ch. Ändert sich dort etwas, hier nachziehen.
 4. Texte für die Schweiz ohne ß. Personen neutral ohne Doppelpunkt. Kein Komma vor "und", "oder", "sowie".
 5. Die Abwasserdaten der Schweiz enthalten eine Anlage in Liechtenstein; das steht in der Quellenangabe der Card. Die
-   Covid-Schätzung "Schweiz" rechnet ohne sie. Dominik Steiger wird bei der Schätzung als Urheber der Methode genannt.
+   COVID-19-Schätzung "Schweiz" rechnet ohne sie. Dominik Steiger wird bei der Schätzung als Urheber der Methode genannt.
 6. Ändert sich ein Feld der API in einem der beiden Projekte, `sensor.py`, `const.py`, Testserver und die Tabelle
    "Abhängigkeiten" im README anpassen.
 7. Tests laufen lassen (README, Abschnitt "Tests"), mit `--ui` und `--fehler`.

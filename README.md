@@ -18,13 +18,15 @@ Die Einstufung ist eine eigene Berechnung von AREtrend und kein Angebot des RKI 
 
 Voraussetzung: Home Assistant 2025.10 oder neuer mit [HACS](https://hacs.xyz). Getestet mit 2026.2 und 2026.12. Das Icon der Integration erscheint ab 2026.3.
 
-1. **Herunterladen:** In HACS das Menü oben rechts öffnen, "Benutzerdefinierte Repositories", `https://github.com/nextmx/aretrend-ha` mit dem Typ "Integration" hinzufügen. Danach "AREtrend" suchen, herunterladen und Home Assistant neu starten.
+1. **Herunterladen:** In HACS nach "AREtrend" suchen, herunterladen und Home Assistant neu starten.
 2. **Land einrichten:** Einstellungen, Geräte & Dienste, "Integration hinzufügen", "AREtrend" suchen und das Land wählen. Für Deutschland und die Schweiz die Integration zweimal hinzufügen, je Land ein Eintrag.
 3. **Card ins Dashboard:** Im Dashboard "Karte hinzufügen". Im Reiter "Nach Entität" einen Sensor von AREtrend wählen, etwa "SARS-CoV-2". Unter den Vorschlägen stehen nach den Kacheln von Home Assistant die Cards "AREtrend Deutschland" bzw. "AREtrend Schweiz", vollständig und kompakt. Alternativ im Reiter "Nach Karte" unter den benutzerdefinierten Karten "AREtrend" wählen. Der Editor bietet alle Einstellungen an.
 
 **Wichtig nach Schritt 2:** Die Seite einmal neu laden (am Computer Strg+F5, Mac Cmd+Shift+R, in der App von Home Assistant die App schließen und neu öffnen). Home Assistant bindet die Card nur beim Laden der Seite ein. War die Seite schon offen, bevor die Integration lief, kennt sie die Card noch nicht. Die Meldung nach dem Einrichten weist darauf hin.
 
 Eine Datei muss dafür niemand anfassen. Die Integration liefert die Card selbst aus und meldet sie im Frontend an, eine Ressource im Dashboard ist nicht nötig. Updates kommen über HACS für Integration und Card zusammen. Nach einem Update einmal neu starten und die Seite im Browser neu laden.
+
+Findet HACS "AREtrend" nicht, ist in Home Assistant meist ein anderes Land als Deutschland, die Schweiz oder Liechtenstein eingestellt (siehe "HACS-Store"). Dann in HACS das Menü oben rechts öffnen, "Benutzerdefinierte Repositories", `https://github.com/nextmx/aretrend-ha` mit dem Typ "Integration" hinzufügen und weiter wie in Schritt 1.
 
 Ohne HACS: Den Ordner `custom_components/aretrend` nach `<config>/custom_components/aretrend` kopieren und neu starten. Weiter mit Schritt 2.
 
@@ -173,7 +175,7 @@ Schema MAJOR.MINOR.PATCH wie bei aretrend.de und aretrend.ch: MINOR für neue Se
 
 ## HACS-Store
 
-Bis zur Aufnahme in den Standard-Store von HACS wird AREtrend als benutzerdefiniertes Repository hinzugefügt (siehe Installation). Für die Aufnahme ([Anleitung](https://hacs.xyz/docs/publish/include/)) prüft `.github/workflows/validate.yml` bei jedem Push, einmal täglich und von Hand die HACS Action (Kategorie Integration) und Hassfest. Beide müssen ohne Ausnahmen bestehen. `hacs.json` nennt die Länder (`DE`, `CH`, `LI` wegen der Anlage in Liechtenstein); HACS zeigt die Integration im Store damit nur, wenn in Home Assistant eines dieser Länder eingestellt ist. Der Eintrag `nextmx/aretrend-ha` in der Datei `integration` von `hacs/default` muss vom Konto des Besitzers kommen.
+AREtrend ist im Standard-Store von HACS und lässt sich dort direkt über die Suche finden. `hacs.json` nennt die Länder (`DE`, `CH`, `LI` wegen der Anlage in Liechtenstein). HACS zeigt die Integration im Store deshalb nur, wenn in Home Assistant eines dieser Länder eingestellt ist. Für alle anderen bleibt der Weg über ein benutzerdefiniertes Repository (siehe Installation). Damit AREtrend im Store bleibt, prüft `.github/workflows/validate.yml` bei jedem Push, einmal täglich und von Hand die HACS Action (Kategorie Integration) und Hassfest. Beide müssen ohne Ausnahmen bestehen.
 
 ## Quellen und Namensnennung
 
